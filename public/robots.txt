@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azuremigrate.com/sitemap-index.xml

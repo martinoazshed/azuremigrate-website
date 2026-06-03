@@ -1,0 +1,399 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../utils/formatDate';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a, b) => 
+  b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const featuredPosts = sortedPosts.slice(0, 3);
+---
+
+<BaseLayout
+  title="Azure Migrate - Expert Tips for Successful Cloud Migration"
+  description="Discover expert hints, tips, and best practices for migrating to Azure. Learn from real-world experiences and accelerate your cloud journey."
+>
+  <div class="hero">
+    <div class="container">
+      <h1>Master Your Azure Migration</h1>
+      <p class="hero-description">
+        Expert guidance, proven strategies, and practical tips to make your Azure migration smooth and successful.
+      </p>
+      <div class="hero-cta">
+        <a href="/blog" class="btn btn-primary">Explore All Tips</a>
+        <a href="/categories" class="btn btn-secondary">Browse by Category</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="featured-posts">
+    <div class="container">
+      <h2>Latest Tips & Insights</h2>
+      <div class="posts-grid">
+        {featuredPosts.map((post) => (
+          <article class="post-card">
+            {post.data.image && (
+              <div class="post-image">
+                <img src={post.data.image} alt={post.data.title} loading="lazy" />
+              </div>
+            )}
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="category">{post.data.category}</span>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              </div>
+              <h3>
+                <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.description}</p>
+              <a href={`/blog/${post.slug}`} class="read-more">
+                Read more →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="view-all">
+        <a href="/blog" class="btn btn-outline">View All Posts</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <div class="container">
+      <h2>Explore by Category</h2>
+      <div class="categories-grid">
+        <a href="/categories/migration" class="category-card">
+          <span class="category-icon">🚀</span>
+          <h3>Migration</h3>
+          <p>Step-by-step migration guides and strategies</p>
+        </a>
+        <a href="/categories/optimization" class="category-card">
+          <span class="category-icon">⚡</span>
+          <h3>Optimization</h3>
+          <p>Performance tuning and cost optimization tips</p>
+        </a>
+        <a href="/categories/security" class="category-card">
+          <span class="category-icon">🔒</span>
+          <h3>Security</h3>
+          <p>Best practices for secure Azure deployments</p>
+        </a>
+        <a href="/categories/governance" class="category-card">
+          <span class="category-icon">📋</span>
+          <h3>Governance</h3>
+          <p>Policies, compliance, and resource management</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <h2>Why Azure Migrate?</h2>
+        <p>
+          Moving to the cloud shouldn't be complicated. Azure Migrate is your trusted resource for 
+          practical, battle-tested advice from real-world Azure migrations. Whether you're planning 
+          your first lift-and-shift or optimizing a complex multi-cloud architecture, you'll find 
+          actionable insights here.
+        </p>
+        <ul class="benefits-list">
+          <li>✓ Real-world migration experiences</li>
+          <li>✓ Cost optimization strategies</li>
+          <li>✓ Security and compliance guidance</li>
+          <li>✓ Performance optimization tips</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    color: white;
+    padding: 6rem 0;
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 3.5rem;
+    margin: 0 0 1rem;
+    font-weight: 700;
+  }
+  
+  .hero-description {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    opacity: 0.95;
+  }
+  
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+  }
+  
+  .btn-primary {
+    background: white;
+    color: #0078d4;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+  }
+  
+  .btn-secondary:hover {
+    background: white;
+    color: #0078d4;
+  }
+  
+  .btn-outline {
+    background: transparent;
+    color: #0078d4;
+    border: 2px solid #0078d4;
+  }
+  
+  .btn-outline:hover {
+    background: #0078d4;
+    color: white;
+  }
+  
+  .featured-posts {
+    padding: 4rem 0;
+  }
+  
+  .featured-posts h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #1a1a1a;
+  }
+  
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  .post-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+  
+  .post-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+  }
+  
+  .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .post-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .category {
+    background: #0078d4;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+  
+  time {
+    color: #666;
+  }
+  
+  .post-content h3 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+  }
+  
+  .post-content h3 a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .post-content h3 a:hover {
+    color: #0078d4;
+  }
+  
+  .post-content p {
+    color: #666;
+    margin-bottom: 1rem;
+    flex: 1;
+  }
+  
+  .read-more {
+    color: #0078d4;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .read-more:hover {
+    text-decoration: underline;
+  }
+  
+  .view-all {
+    text-align: center;
+  }
+  
+  .categories-section {
+    background: #f9f9f9;
+    padding: 4rem 0;
+  }
+  
+  .categories-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #1a1a1a;
+  }
+  
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+  
+  .category-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+  
+  .category-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  
+  .category-card h3 {
+    margin: 0.5rem 0;
+    color: #0078d4;
+  }
+  
+  .category-card p {
+    color: #666;
+    margin: 0;
+  }
+  
+  .about-section {
+    padding: 4rem 0;
+  }
+  
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #1a1a1a;
+  }
+  
+  .about-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+  
+  .benefits-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  
+  .benefits-list li {
+    font-size: 1.1rem;
+    color: #333;
+    padding: 0.5rem 0;
+  }
+  
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .hero-description {
+      font-size: 1.2rem;
+    }
+    
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

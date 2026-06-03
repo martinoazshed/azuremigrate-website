@@ -1,0 +1,19 @@
+# Example terraform.tfvars file
+# Copy this to terraform.tfvars and update with your values
+
+resource_group_name  = "azuremigrate-rg"
+location             = "East US"
+static_web_app_name  = "azuremigrate-web"
+sku_tier             = "Free"  # Change to "Standard" if you need more than 100GB bandwidth/month
+github_repo_url      = "https://github.com/YOUR_USERNAME/azuremigrate-website"
+github_branch        = "main"
+app_location         = "/"
+output_location      = "dist"
+custom_domain        = "azuremigrate.com"
+
+tags = {
+  Environment = "Production"
+  Project     = "AzureMigrate"
+  ManagedBy   = "Terraform"
+  CostCenter  = "IT"
+}

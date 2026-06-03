@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../utils/formatDate';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a, b) => 
+  b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Blog - Azure Migrate"
+  description="Browse all our Azure migration tips, guides, and best practices. Learn from real-world experiences and expert insights."
+>
+  <div class="blog-header">
+    <div class="container">
+      <h1>All Posts</h1>
+      <p>Explore our collection of Azure migration tips, best practices, and insights</p>
+    </div>
+  </div>
+
+  <div class="blog-content">
+    <div class="container">
+      <div class="posts-list">
+        {sortedPosts.map((post) => (
+          <article class="post-item">
+            {post.data.image && (
+              <div class="post-image">
+                <a href={`/blog/${post.slug}`}>
+                  <img src={post.data.image} alt={post.data.title} loading="lazy" />
+                </a>
+              </div>
+            )}
+            <div class="post-details">
+              <div class="post-meta">
+                <a href={`/categories/${post.data.category.toLowerCase()}`} class="category">
+                  {post.data.category}
+                </a>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              </div>
+              <h2>
+                <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+              </h2>
+              <p>{post.data.description}</p>
+              {post.data.tags && post.data.tags.length > 0 && (
+                <div class="tags">
+                  {post.data.tags.map((tag) => (
+                    <a href={`/tags/${tag.toLowerCase()}`} class="tag">#{tag}</a>
+                  ))}
+                </div>
+              )}
+              <a href={`/blog/${post.slug}`} class="read-more">
+                Read full article →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-header {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+  }
+  
+  .blog-header h1 {
+    font-size: 3rem;
+    margin: 0 0 1rem;
+  }
+  
+  .blog-header p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+  }
+  
+  .blog-content {
+    padding: 4rem 0;
+  }
+  
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  
+  .post-item {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .post-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+  
+  .post-image {
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+  }
+  
+  .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  
+  .post-image:hover img {
+    transform: scale(1.05);
+  }
+  
+  .post-details {
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .post-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .category {
+    background: #0078d4;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+  
+  time {
+    color: #666;
+  }
+  
+  .post-details h2 {
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
+  }
+  
+  .post-details h2 a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .post-details h2 a:hover {
+    color: #0078d4;
+  }
+  
+  .post-details p {
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .tag {
+    color: #0078d4;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #0078d4;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+  }
+  
+  .tag:hover {
+    background: #0078d4;
+    color: white;
+  }
+  
+  .read-more {
+    color: #0078d4;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: auto;
+  }
+  
+  .read-more:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .blog-header h1 {
+      font-size: 2rem;
+    }
+    
+    .post-item {
+      grid-template-columns: 1fr;
+    }
+    
+    .post-image {
+      width: 100%;
+      height: 200px;
+    }
+    
+    .post-details {
+      padding: 1.5rem;
+    }
+  }
+</style>
