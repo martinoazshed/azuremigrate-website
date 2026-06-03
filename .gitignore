@@ -27,6 +27,9 @@ pnpm-debug.log*
 # VS Code
 .vscode/
 
+# local source material
+sourcecontent/
+
 # Terraform
 **/.terraform/*
 *.tfstate
